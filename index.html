@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B&amp;G — サポート返信</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F5F4F1;
+  --surface: #FFFFFF;
+  --border: #E0DDD7;
+  --text: #1A1918;
+  --muted: #8A8278;
+  --dark: #2C2825;
+  --mid: #6B5D54;
+  --highlight: #ECEAE5;
+  --green: #2D6A4F;
+  --green-bg: #F0FAF5;
+  --green-border: #B7DFC9;
+  --r: 10px;
+  --sans: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  padding: 0 0 80px;
+}
+
+header {
+  text-align: center;
+  padding: 32px 20px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 20px;
+}
+.brand-name {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dark);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  display: block;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 13px 14px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.18s;
+}
+textarea:focus { border-color: var(--mid); }
+textarea::placeholder { color: #BFBBB5; }
+
+/* ── Shopify lookup ── */
+.shopify-row {
+  display: flex;
+  gap: 8px;
+}
+.shopify-row input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 11px 13px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.18s;
+  min-width: 0;
+}
+.shopify-row input:focus { border-color: var(--mid); }
+.shopify-row input::placeholder { color: #BFBBB5; }
+
+.btn-fetch {
+  padding: 11px 16px;
+  background: var(--highlight);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--dark);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-fetch:hover { background: var(--border); }
+.btn-fetch:disabled { opacity: 0.5; cursor: default; }
+
+.search-divider {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin: 8px 0;
+  position: relative;
+}
+.search-divider::before,
+.search-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: var(--border);
+}
+.search-divider::before { left: 0; }
+.search-divider::after  { right: 0; }
+
+/* ── Order info display ── */
+.order-info {
+  margin-top: 14px;
+  border: 1px solid var(--green-border);
+  border-radius: 8px;
+  background: var(--green-bg);
+  padding: 14px;
+}
+.order-customer {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.order-item {
+  border-top: 1px solid var(--green-border);
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.order-item:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+.order-num {
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+.order-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.order-tag {
+  background: var(--highlight);
+  color: var(--mid);
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11.5px;
+}
+.order-tag.shipped { background: #DCFCE7; color: #166534; }
+.order-tag.paid    { background: #EFF6FF; color: #1D4ED8; }
+.order-clear {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--sans);
+  text-decoration: underline;
+}
+
+/* ── Category ── */
+.cats { display: flex; flex-wrap: wrap; gap: 7px; }
+.cat {
+  padding: 7px 15px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat:hover { border-color: var(--mid); color: var(--dark); }
+.cat.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+/* ── Buttons ── */
+.btn-gen {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: var(--dark);
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-gen:hover { background: var(--mid); }
+.btn-gen:disabled { background: var(--border); color: var(--muted); cursor: default; }
+
+.btn-save {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--dark);
+  border: 1px solid var(--dark);
+  border-radius: var(--r);
+  font-family: var(--sans);
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-save:hover { background: var(--highlight); }
+
+.btn-gold {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #FFF8E7;
+  color: #92650A;
+  border: 1px solid #E8C96B;
+  border-radius: var(--r);
+  font-family: var(--sans);
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-gold:hover { background: #FFF0C0; }
+
+.gold-tag {
+  background: #FFF8E7;
+  color: #92650A;
+  border: 1px solid #E8C96B;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.gold-section-title {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #92650A;
+  margin-bottom: 8px;
+}
+
+/* ── Settings ── */
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--sans);
+  padding: 0;
+  letter-spacing: 0.04em;
+}
+.settings-toggle svg { opacity: 0.5; }
+.settings-body { margin-top: 14px; }
+.settings-body input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 11px 13px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  margin-bottom: 9px;
+  transition: border-color 0.18s;
+}
+.settings-body input:focus { border-color: var(--mid); }
+.input-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+  display: block;
+}
+.btn-sm {
+  padding: 9px 18px;
+  background: var(--highlight);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--dark);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-sm:hover { background: var(--border); }
+
+/* ── Toast ── */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--dark);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 24px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 999;
+}
+#toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+#toast.err  { background: #7C2D2D; }
+
+/* ── Examples ── */
+details summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+details summary::-webkit-details-marker { display: none; }
+.arrow { display: inline-block; font-size: 14px; transition: transform 0.2s; color: var(--muted); }
+details[open] .arrow { transform: rotate(90deg); }
+.badge {
+  background: var(--highlight);
+  color: var(--mid);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.ex-group { margin-top: 16px; }
+.ex-group-title {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.ex-item {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px 38px 12px 13px;
+  margin-bottom: 7px;
+  position: relative;
+  background: var(--bg);
+}
+.ex-date { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.ex-text { font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.ex-del {
+  position: absolute;
+  top: 9px; right: 10px;
+  background: none;
+  border: none;
+  color: var(--border);
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  padding: 3px 5px;
+  transition: color 0.15s;
+}
+.ex-del:hover { color: #C0392B; }
+.empty { text-align: center; color: var(--muted); font-size: 13px; padding: 18px 0; }
+
+/* ── Spinner ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.spinner-sm {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border: 2px solid var(--border);
+  border-top-color: var(--mid);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+@media (max-width: 400px) {
+  .card { padding: 16px; }
+  header { padding: 24px 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-name">Baraille &amp; Garments</div>
+  <div class="brand-sub">Customer Support</div>
+</header>
+
+<div class="wrap">
+
+  <!-- Settings -->
+  <div class="card">
+    <button class="settings-toggle" onclick="toggleSettings()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      API設定
+    </button>
+    <div class="settings-body" id="settingsBody" style="display:none">
+      <span class="input-label">Anthropic API Key</span>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
+      <span class="input-label">Shopify Worker URL（デプロイ後に入力）</span>
+      <input type="text" id="workerUrlInput" placeholder="https://your-worker.workers.dev" autocomplete="off" value="https://bg-shopify.chilloutourlife.workers.dev" />
+      <span class="input-label">Worker アクセストークン</span>
+      <input type="password" id="workerTokenInput" placeholder="設定したACCESS_TOKENを入力" autocomplete="off" />
+      <button class="btn-sm" onclick="saveSettings()">保存する</button>
+    </div>
+  </div>
+
+  <!-- Shopify Order Lookup -->
+  <div class="card">
+    <span class="label">注文情報を取得（任意）</span>
+    <div class="shopify-row">
+      <input type="text" id="lookupOrderId" placeholder="注文番号（例: 1234）" />
+      <button class="btn-fetch" id="fetchOrderBtn" onclick="fetchByOrderId()">注文を検索</button>
+    </div>
+    <div class="search-divider">または</div>
+    <div class="shopify-row">
+      <input type="email" id="lookupEmail" placeholder="メールアドレスで検索" />
+      <button class="btn-fetch" id="fetchEmailBtn" onclick="fetchByEmail()">検索</button>
+    </div>
+    <div id="orderInfo" style="display:none"></div>
+  </div>
+
+  <!-- Customer Email Body -->
+  <div class="card">
+    <span class="label">お客様のメール本文</span>
+    <textarea id="emailIn" rows="6" placeholder="お客様からのメールをここに貼り付けてください..."></textarea>
+  </div>
+
+  <!-- Category -->
+  <div class="card">
+    <span class="label">カテゴリ</span>
+    <div class="cats">
+      <button class="cat" onclick="pickCat(this,'返品')">返品</button>
+      <button class="cat" onclick="pickCat(this,'サイズ交換')">サイズ交換</button>
+      <button class="cat" onclick="pickCat(this,'不良品')">不良品</button>
+      <button class="cat" onclick="pickCat(this,'配送確認')">配送確認</button>
+      <button class="cat" onclick="pickCat(this,'その他')">その他</button>
+    </div>
+  </div>
+
+  <!-- Store Instructions -->
+  <div class="card">
+    <span class="label">AIへの具体的な要望・コメント（任意）</span>
+    <textarea id="storeNote" rows="3" placeholder="例：商品は完売のため、別の選択肢を提案してください。返金対応を優先してください。など"></textarea>
+  </div>
+
+  <!-- Generate -->
+  <button class="btn-gen" id="genBtn" onclick="generate()">返信を生成する</button>
+
+  <!-- Reply -->
+  <div class="card" id="replyCard" style="display:none">
+    <span class="label">返信下書き — 自由に編集できます</span>
+    <textarea id="replyOut" rows="11"></textarea>
+    <button class="btn-gold" onclick="saveGolden()">★ この回答をゴールデンデータとして保存</button>
+    <button class="btn-save" onclick="saveReply()">この返信を参考例として保存する</button>
+  </div>
+
+  <!-- Past Examples -->
+  <div class="card">
+    <details>
+      <summary>
+        <span class="arrow">›</span>
+        過去の返信例
+        <span class="badge" id="exCount">0</span>
+      </summary>
+      <div id="exList" style="margin-top:4px"></div>
+    </details>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+const CATS = ['返品','サイズ交換','不良品','配送確認','その他'];
+let currentCat   = '';
+let currentOrder = null; // Shopifyから取得した注文情報
+
+// ── Boot ──────────────────────────────────────────────
+(function boot() {
+  const key = ls('bg_key');
+  const DEFAULT_WORKER = 'https://bg-shopify.chilloutourlife.workers.dev';
+  const wurl = ls('bg_worker_url') || DEFAULT_WORKER;
+  if (key) document.getElementById('apiKeyInput').value = key;
+  document.getElementById('workerUrlInput').value = wurl;
+  const wtoken = ls('bg_worker_token');
+  if (wtoken) document.getElementById('workerTokenInput').value = wtoken;
+  if (!localStorage.getItem('bg_worker_url')) localStorage.setItem('bg_worker_url', DEFAULT_WORKER);
+  if (!key) document.getElementById('settingsBody').style.display = 'block';
+  renderEx();
+})();
+
+// ── Settings ─────────────────────────────────────────
+function toggleSettings() {
+  const b = document.getElementById('settingsBody');
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveSettings() {
+  const key    = document.getElementById('apiKeyInput').value.trim();
+  const wurl   = document.getElementById('workerUrlInput').value.trim();
+  const wtoken = document.getElementById('workerTokenInput').value.trim();
+  if (key && !key.startsWith('sk-ant-')) {
+    toast('APIキーの形式が正しくありません', true); return;
+  }
+  if (key)    localStorage.setItem('bg_key', key);
+  if (wurl)   localStorage.setItem('bg_worker_url', wurl);
+  if (wtoken) localStorage.setItem('bg_worker_token', wtoken);
+  document.getElementById('settingsBody').style.display = 'none';
+  toast('設定を保存しました');
+}
+
+// ── Category ─────────────────────────────────────────
+function pickCat(el, cat) {
+  document.querySelectorAll('.cat').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  currentCat = cat;
+}
+
+// ── Shopify Order Fetch ───────────────────────────────
+async function fetchByOrderId() {
+  const orderId = document.getElementById('lookupOrderId').value.trim();
+  if (!orderId) { toast('注文番号を入力してください', true); return; }
+  await doFetch({ orderId }, 'fetchOrderBtn', '注文を検索');
+}
+
+async function fetchByEmail() {
+  const email = document.getElementById('lookupEmail').value.trim();
+  if (!email) { toast('メールアドレスを入力してください', true); return; }
+  await doFetch({ email }, 'fetchEmailBtn', '検索');
+}
+
+async function doFetch(payload, btnId, btnLabel) {
+  const workerUrl = ls('bg_worker_url');
+  if (!workerUrl) {
+    toast('設定画面にWorker URLを入力してください', true);
+    document.getElementById('settingsBody').style.display = 'block';
+    return;
+  }
+
+  const btn = document.getElementById(btnId);
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-sm"></span>検索中...';
+
+  try {
+    const workerToken = ls('bg_worker_token');
+    const res = await fetch(workerUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(workerToken ? { 'Authorization': 'Bearer ' + workerToken } : {}),
+      },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (data.error) throw new Error(data.error);
+    if (!data.found) {
+      toast('注文が見つかりませんでした', true);
+      document.getElementById('orderInfo').style.display = 'none';
+      currentOrder = null;
+      return;
+    }
+
+    currentOrder = data;
+    renderOrderInfo(data);
+
+  } catch (e) {
+    toast('取得エラー: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = btnLabel;
+  }
+}
+
+function renderOrderInfo(data) {
+  const { customer, orders } = data;
+
+  const statusLabel = (s) => {
+    const map = {
+      fulfilled: '発送済み', partial: '一部発送', unfulfilled: '未発送',
+      paid: '支払済み', pending: '未払い', refunded: '返金済み',
+    };
+    return map[s] || s || '—';
+  };
+  const statusClass = (s) => {
+    if (s === 'fulfilled') return 'shipped';
+    if (s === 'paid') return 'paid';
+    return '';
+  };
+
+  let html = `<div class="order-info">
+    <div class="order-customer">${esc(customer.name)} 様の注文</div>`;
+
+  if (!orders.length) {
+    html += '<div style="font-size:13px;color:var(--muted)">注文履歴はありません</div>';
+  } else {
+    orders.forEach(o => {
+      const items = (o.line_items || []).map(li =>
+        `${li.title}${li.variant_title ? ' / ' + li.variant_title : ''} × ${li.quantity}`
+      ).join('、');
+
+      const tracking = (o.tracking || []).map(t =>
+        t.number ? `${t.number}${t.company ? '（' + t.company + '）' : ''}` : ''
+      ).filter(Boolean).join(' / ');
+
+      html += `<div class="order-item">
+        <div class="order-num">${esc(o.name)} <span style="font-weight:400;color:var(--muted);font-size:12px">${esc(o.date || '')}</span></div>
+        <div style="font-size:13px;margin-bottom:6px;line-height:1.5">${esc(items)}</div>
+        <div class="order-row">
+          <span class="order-tag ${statusClass(o.financial_status)}">${statusLabel(o.financial_status)}</span>
+          <span class="order-tag ${statusClass(o.fulfillment_status)}">${statusLabel(o.fulfillment_status)}</span>
+          ${tracking ? `<span style="font-size:12px;color:var(--muted)">追跡: ${esc(tracking)}</span>` : ''}
+        </div>
+      </div>`;
+    });
+  }
+
+  html += `<button class="order-clear" onclick="clearOrder()">注文情報をクリア</button></div>`;
+
+  const el = document.getElementById('orderInfo');
+  el.innerHTML = html;
+  el.style.display = 'block';
+}
+
+function clearOrder() {
+  currentOrder = null;
+  document.getElementById('orderInfo').style.display = 'none';
+  document.getElementById('lookupOrderId').value = '';
+  document.getElementById('lookupEmail').value = '';
+}
+
+// ── Generate ─────────────────────────────────────────
+async function generate() {
+  const key = ls('bg_key');
+  if (!key) {
+    toast('APIキーを設定してください', true);
+    document.getElementById('settingsBody').style.display = 'block';
+    return;
+  }
+  const emailBody = document.getElementById('emailIn').value.trim();
+  if (!emailBody) { toast('お客様のメール本文を貼り付けてください', true); return; }
+  if (!currentCat) { toast('カテゴリを選択してください', true); return; }
+
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>生成中...';
+
+  try {
+    // 注文情報が未取得なら自動フェッチ
+    if (!currentOrder) {
+      const orderId = document.getElementById('lookupOrderId').value.trim();
+      const email   = document.getElementById('lookupEmail').value.trim();
+      if (orderId || email) {
+        btn.innerHTML = '<span class="spinner"></span>注文情報を取得中...';
+        const workerUrl = ls('bg_worker_url');
+        if (workerUrl) {
+          try {
+            const payload = orderId ? { orderId } : { email };
+            const workerToken = ls('bg_worker_token');
+            const r = await fetch(workerUrl, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(workerToken ? { 'Authorization': 'Bearer ' + workerToken } : {}),
+              },
+              body: JSON.stringify(payload),
+            });
+            const d = await r.json();
+            if (d.found) { currentOrder = d; renderOrderInfo(d); }
+          } catch (_) { /* 取得失敗はスルーして生成続行 */ }
+        }
+        btn.innerHTML = '<span class="spinner"></span>生成中...';
+      }
+    }
+
+    // URL抽出 → fetch
+    const storeNoteRaw = document.getElementById('storeNote').value.trim();
+    const allUrls = [...new Set([...extractUrls(emailBody), ...extractUrls(storeNoteRaw)])];
+    let urlContext = '';
+    if (allUrls.length) {
+      btn.innerHTML = '<span class="spinner"></span>URLを取得中...';
+      const results = await Promise.allSettled(allUrls.map(fetchUrlContent));
+      const parts = results.map((r, i) =>
+        `[${allUrls[i]}]\n` + (r.status === 'fulfilled' && r.value
+          ? r.value
+          : '（CORS制限またはネットワークエラーにより取得不可）')
+      );
+      urlContext = `\n【参照URLから取得したページ内容】\n発送予定日・在庫状況など事実情報として参照し、返信に正確に反映させること。\n\n${parts.join('\n\n')}\n`;
+      btn.innerHTML = '<span class="spinner"></span>生成中...';
+    }
+
+    // ゴールデンデータ（直近3件）を優先、なければ参考例にフォールバック
+    const goldItems = getGold(currentCat).slice(-3);
+    const refItems  = getEx(currentCat).slice(-3);
+    let exSection = '';
+    if (goldItems.length) {
+      exSection = `【ベスト返信例 — 文体・判断基準として厳密に参照すること】\n`
+        + goldItems.map((e, i) => `（例${i + 1}）\n${e.text}`).join('\n\n');
+    } else if (refItems.length) {
+      exSection = `【参考返信例 — 文体・トーンの参考として】\n`
+        + refItems.map((e, i) => `（例${i + 1}）\n${e.text}`).join('\n\n');
+    } else {
+      exSection = `（まだ保存された例はありません）`;
+    }
+
+    // 注文情報をテキスト化
+    const inputOrderId = document.getElementById('lookupOrderId').value.trim();
+    const inputEmail   = document.getElementById('lookupEmail').value.trim();
+    let orderContext = '';
+    let orderInstruction = '';
+
+    if (currentOrder?.found) {
+      const { customer, orders } = currentOrder;
+      orderContext = `\n【取得済み注文情報 — 以下は確定した事実データ】\nお名前: ${customer.name}\n`;
+      orders.forEach(o => {
+        const items = (o.line_items || []).map(li =>
+          `${li.title}${li.variant_title ? ' / ' + li.variant_title : ''} × ${li.quantity}`
+        ).join('、');
+        const tracking = (o.tracking || []).map(t =>
+          t.number ? `${t.number}${t.company ? '（' + t.company + '）' : ''}` : ''
+        ).filter(Boolean).join(' / ');
+        orderContext += `\n注文番号: ${o.name}（${o.date}）\n商品: ${items}\n支払い状況: ${o.financial_status}\n配送状況: ${o.fulfillment_status || '未発送'}`;
+        if (tracking) orderContext += `\n追跡番号: ${tracking}`;
+        orderContext += '\n';
+      });
+      orderInstruction = `\n【厳守】注文番号は既に把握済みです。お客様に注文番号を聞くことは絶対に禁止します。注文番号・商品・配送情報はすでに取得済みです。上記の注文情報を返信内に直接反映させること。`;
+    } else if (inputOrderId || inputEmail) {
+      // Workerフェッチ失敗でも入力値は既知としてプロンプトに含める
+      const knownInfo = inputOrderId ? `注文番号: ${inputOrderId}` : `メールアドレス: ${inputEmail}`;
+      orderContext = `\n【入力済み注文識別情報】\n${knownInfo}\n`;
+      orderInstruction = `\n【厳守】注文番号は既に把握済みです。お客様に注文番号を聞くことは絶対に禁止します。詳細が不明な情報は「確認後お知らせします」と伝えること。`;
+    } else {
+      orderInstruction = `\n【注意】注文識別情報は未入力です。注文番号が本当に必要な場合のみ「確認事項」として一度だけ記載すること。`;
+    }
+
+    const storeNote = storeNoteRaw;
+    const storeNoteSection = storeNote
+      ? `\n【店舗側からの個別指示】\n${storeNote}\n上記の指示を必ず返信内容に反映させてください。\n`
+      : '';
+
+    const sys = `あなたはBARILLE & GARMENTSのカスタマーサポート担当者です。以下の指針を厳守して返信を作成してください。
+
+【絶対禁止事項】
+・「ご丁寧に」は使わない
+・「させていただきます」「させていただきたく」「ご確認させていただきたく」など「させていただく」系の表現は一切使わない。代わりに「確認します」「お知らせします」「対応します」と直接表現すること
+・お客様のメール本文に書かれている情報（商品名・注文内容・問い合わせ内容）を聞き返すことは禁止。メール本文は既読・既知の情報として扱うこと
+・本当に手元にない情報だけを「確認事項」として一度だけ簡潔に聞く
+
+【行動指針】
+・相手の時間を尊重し、簡潔に伝える。冗長な表現・重複した説明は省く
+・短期的な利益より、10年後も顧客でいてくれるような誠実な判断（長期目線）を優先する
+・憶測で書かない。手元にない情報が必要な場合のみ「確認事項」として箇条書きにする
+・丁寧だが堅すぎない自然な日本語。論理的で客観的なトーンを維持する
+・ブランドの静かなプレミアム感を損なわない
+
+カテゴリ：${currentCat}
+${orderContext}${orderInstruction}
+${storeNoteSection}${urlContext}
+${exSection}
+
+返信本文のみ出力してください。宛名（〇〇様）や署名は不要です。`;
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 1024,
+        system: sys,
+        messages: [{
+          role: 'user',
+          content: `以下のお客様メールへの返信下書きを作成してください。\n\n${emailBody}`
+        }]
+      })
+    });
+
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      throw new Error(e.error?.message || `APIエラー (${res.status})`);
+    }
+
+    const data = await res.json();
+    const reply = data.content?.[0]?.text?.trim() || '';
+
+    document.getElementById('replyOut').value = reply;
+    document.getElementById('replyCard').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('replyCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+
+  } catch (e) {
+    toast('エラー: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '返信を生成する';
+  }
+}
+
+// ── Save Golden ───────────────────────────────────────
+function saveGolden() {
+  const text = document.getElementById('replyOut').value.trim();
+  if (!text) { toast('返信内容がありません', true); return; }
+  if (!currentCat) { toast('カテゴリが選択されていません', true); return; }
+
+  const list = getGold(currentCat);
+  list.push({
+    id: Date.now(),
+    text,
+    date: new Date().toLocaleDateString('ja-JP', { year:'numeric', month:'short', day:'numeric' })
+  });
+  localStorage.setItem('bg_gold_' + currentCat, JSON.stringify(list.slice(-20)));
+  toast('ゴールデンデータとして保存しました ★');
+  renderEx();
+}
+
+// ── Save Reply ────────────────────────────────────────
+function saveReply() {
+  const text = document.getElementById('replyOut').value.trim();
+  if (!text) { toast('返信内容がありません', true); return; }
+  if (!currentCat) { toast('カテゴリが選択されていません', true); return; }
+
+  const list = getEx(currentCat);
+  list.push({
+    id: Date.now(),
+    text,
+    date: new Date().toLocaleDateString('ja-JP', { year:'numeric', month:'short', day:'numeric' })
+  });
+  localStorage.setItem('bg_ex_' + currentCat, JSON.stringify(list.slice(-20)));
+  toast('参考例として保存しました');
+  renderEx();
+}
+
+// ── Examples ─────────────────────────────────────────
+function getGold(cat) {
+  try { return JSON.parse(localStorage.getItem('bg_gold_' + cat)) || []; }
+  catch { return []; }
+}
+
+function getEx(cat) {
+  try { return JSON.parse(localStorage.getItem('bg_ex_' + cat)) || []; }
+  catch { return []; }
+}
+
+function delGold(cat, id) {
+  const list = getGold(cat).filter(e => e.id !== id);
+  localStorage.setItem('bg_gold_' + cat, JSON.stringify(list));
+  renderEx();
+}
+
+function delEx(cat, id) {
+  const list = getEx(cat).filter(e => e.id !== id);
+  localStorage.setItem('bg_ex_' + cat, JSON.stringify(list));
+  renderEx();
+}
+
+function renderEx() {
+  const totalGold = CATS.reduce((n, c) => n + getGold(c).length, 0);
+  const totalEx   = CATS.reduce((n, c) => n + getEx(c).length, 0);
+  const total = totalGold + totalEx;
+  document.getElementById('exCount').textContent = total;
+  const wrap = document.getElementById('exList');
+  if (total === 0) {
+    wrap.innerHTML = '<div class="empty">保存された返信例はありません</div>';
+    return;
+  }
+  let html = '';
+
+  // ゴールデンデータ
+  CATS.forEach(cat => {
+    const items = getGold(cat);
+    if (!items.length) return;
+    html += `<div class="ex-group">
+      <div class="gold-section-title">★ ゴールデン / ${esc(cat)}（${items.length}件）</div>`;
+    [...items].reverse().forEach(item => {
+      html += `<div class="ex-item" style="border-color:#E8C96B;background:#FFFDF0">
+        <div class="ex-date"><span class="gold-tag">Gold</span> ${esc(item.date)}</div>
+        <div class="ex-text">${esc(item.text)}</div>
+        <button class="ex-del" onclick="delGold('${esc(cat)}',${item.id})" title="削除">×</button>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  // 参考例
+  CATS.forEach(cat => {
+    const items = getEx(cat);
+    if (!items.length) return;
+    html += `<div class="ex-group">
+      <div class="ex-group-title">${esc(cat)}（参考 ${items.length}件）</div>`;
+    [...items].reverse().forEach(item => {
+      html += `<div class="ex-item">
+        <div class="ex-date">${esc(item.date)}</div>
+        <div class="ex-text">${esc(item.text)}</div>
+        <button class="ex-del" onclick="delEx('${esc(cat)}',${item.id})" title="削除">×</button>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  wrap.innerHTML = html;
+}
+
+// ── URL Fetch ─────────────────────────────────────────
+function extractUrls(text) {
+  const re = /https?:\/\/[^\s"'<>）\]）]+/g;
+  return (text.match(re) || []).map(u => u.replace(/[.,;:!?。、）]+$/, ''));
+}
+
+async function fetchUrlContent(url) {
+  async function doGet(u) {
+    const res = await fetch(u, { mode: 'cors' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style,nav,footer,header,noscript').forEach(el => el.remove());
+    const text = (doc.body?.textContent || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    return text.slice(0, 3000);
+  }
+  try {
+    return await doGet(url);
+  } catch (_) {
+    return await doGet('https://corsproxy.io/?' + encodeURIComponent(url));
+  }
+}
+
+// ── Helpers ───────────────────────────────────────────
+function ls(k) { return localStorage.getItem(k) || ''; }
+
+function toast(msg, err) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show' + (err ? ' err' : '');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = ''; }, 2600);
+}
+
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
